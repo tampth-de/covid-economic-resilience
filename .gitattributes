@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.xlsx binary
+*.png binary
+*.woff2 binary
+index.html linguist-generated
+dashboard/assets/*.json linguist-generated
+*.ipynb linguist-documentation
