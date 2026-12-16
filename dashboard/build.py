@@ -122,7 +122,7 @@ def main():
     page = read("src/template.html")
     for mark, text in parts.items():
         page = page.replace(mark, text)
-    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     print(f"index.html: {len(page.encode()) / 1e6:.2f} MB")
 
 

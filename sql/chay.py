@@ -62,7 +62,7 @@ def main():
         print(f"\nCâu {number}: {question}\n{table}")
         out += [f"## Câu {number}: {question}", "", f"[{name}.sql](truy_van/{name}.sql)", "", table, ""]
     if not only:
-        (HERE / "ket_qua.md").write_text("\n".join(out), encoding="utf-8")
+        (HERE / "ket_qua.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
         print("\nĐã ghi ket_qua.md")
     con.close()
 
