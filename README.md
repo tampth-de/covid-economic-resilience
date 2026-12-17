@@ -21,6 +21,8 @@ sources only.
 
 Cross-country figures use countries with at least 1 million people.
 
+[![Vietnam's shortfall by sector](docs/img/sectors.png)](https://tampth-de.github.io/covid-economic-resilience/?lang=en#khu-vuc)
+
 ## So what?
 
 - **Judge recovery against forecasts only after allowing for their optimism.** Without the
