@@ -117,6 +117,7 @@ def main():
         "{{body}}": read("src/body.html"),
         "{{data}}": data,
         "{{globe}}": read("assets/globe.json"),
+        "{{en}}": json.dumps(json.loads(read("en.json")), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "{{script}}": "".join(read(f"src/{name}") for name in SCRIPTS),
     }
     page = read("src/template.html")

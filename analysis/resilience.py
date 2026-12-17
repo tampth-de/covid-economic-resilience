@@ -61,7 +61,7 @@ def measures(d):
     actual = by_year(d["imf"], "actual")
     index = index_2019(growth)
 
-    m = d["country"][["name_vi", "income_group", "is_asean", "is_small"]].copy()
+    m = d["country"][["name_vi", "name_en", "income_group", "is_asean", "is_small"]].copy()
     m["growth_before"] = (compound(growth, range(2017, 2020)) ** (1 / 3) - 1) * 100
     m["shock"] = growth[2020] - m["growth_before"]
     m["years_to_recover"] = years_to_recover(index)

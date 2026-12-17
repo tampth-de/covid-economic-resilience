@@ -82,7 +82,8 @@
    "source": "World Bank, LHQ",
    "direction": 1,
    "table": "data",
-   "column": "GDP growth (%)"
+   "column": "GDP growth (%)",
+   "name_en": "Real GDP growth"
   },
   {
    "key": "gdp",
@@ -93,7 +94,8 @@
    "source": "World Bank",
    "direction": 0,
    "table": "data",
-   "column": "GDP (USD)"
+   "column": "GDP (USD)",
+   "name_en": "GDP"
   },
   {
    "key": "pc",
@@ -104,7 +106,8 @@
    "source": "World Bank",
    "direction": 1,
    "table": "data",
-   "column": "GDP per capita (USD)"
+   "column": "GDP per capita (USD)",
+   "name_en": "GDP per person"
   },
   {
    "key": "prod",
@@ -115,7 +118,8 @@
    "source": "World Bank",
    "direction": 1,
    "table": "data",
-   "column": "GDP per person employed (constant 2021 PPP $)"
+   "column": "GDP per person employed (constant 2021 PPP $)",
+   "name_en": "GDP per worker (PPP 2021)"
   },
   {
    "key": "inv",
@@ -126,7 +130,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Gross fixed capital formation (% of GDP)"
+   "column": "Gross fixed capital formation (% of GDP)",
+   "name_en": "Fixed investment"
   },
   {
    "key": "cpi",
@@ -137,7 +142,8 @@
    "source": "World Bank, IMF",
    "direction": -1,
    "table": "data",
-   "column": "CPI Inflation (%)"
+   "column": "CPI Inflation (%)",
+   "name_en": "Consumer price inflation"
   },
   {
    "key": "def",
@@ -148,7 +154,8 @@
    "source": "World Bank",
    "direction": -1,
    "table": "data",
-   "column": "Inflation GDP deflator (%)"
+   "column": "Inflation GDP deflator (%)",
+   "name_en": "GDP deflator"
   },
   {
    "key": "lend",
@@ -159,7 +166,8 @@
    "source": "World Bank, IMF",
    "direction": 0,
    "table": "data",
-   "column": "Lending interest rate (%)"
+   "column": "Lending interest rate (%)",
+   "name_en": "Lending interest rate"
   },
   {
    "key": "real",
@@ -170,7 +178,8 @@
    "source": "World Bank",
    "direction": 0,
    "table": "data",
-   "column": "Real interest rate (%)"
+   "column": "Real interest rate (%)",
+   "name_en": "Real interest rate"
   },
   {
    "key": "m2",
@@ -181,7 +190,8 @@
    "source": "World Bank, IMF",
    "direction": 0,
    "table": "data",
-   "column": "Broad money (% of GDP)"
+   "column": "Broad money (% of GDP)",
+   "name_en": "Broad money"
   },
   {
    "key": "un",
@@ -192,7 +202,8 @@
    "source": "World Bank (ILO)",
    "direction": -1,
    "table": "data",
-   "column": "Unemployment (%)"
+   "column": "Unemployment (%)",
+   "name_en": "Unemployment rate"
   },
   {
    "key": "vul",
@@ -203,7 +214,8 @@
    "source": "World Bank (ILO)",
    "direction": -1,
    "table": "data",
-   "column": "Vulnerable employment, total (% of total employment)"
+   "column": "Vulnerable employment, total (% of total employment)",
+   "name_en": "Vulnerable employment"
   },
   {
    "key": "fem",
@@ -214,7 +226,8 @@
    "source": "World Bank (ILO)",
    "direction": 0,
    "table": "data",
-   "column": "Labor force, female (% of total labor force)"
+   "column": "Labor force, female (% of total labor force)",
+   "name_en": "Women in the labour force"
   },
   {
    "key": "lagr",
@@ -225,7 +238,8 @@
    "source": "World Bank (ILO)",
    "direction": 0,
    "table": "data",
-   "column": "Employment in agriculture (% of total employment)"
+   "column": "Employment in agriculture (% of total employment)",
+   "name_en": "Employment in agriculture"
   },
   {
    "key": "lsrv",
@@ -236,7 +250,8 @@
    "source": "World Bank (ILO)",
    "direction": 0,
    "table": "data",
-   "column": "Employment in services (% of total employment)"
+   "column": "Employment in services (% of total employment)",
+   "name_en": "Employment in services"
   },
   {
    "key": "pop",
@@ -247,7 +262,8 @@
    "source": "World Bank",
    "direction": 0,
    "table": "data",
-   "column": "Population"
+   "column": "Population",
+   "name_en": "Population"
   },
   {
    "key": "old",
@@ -258,7 +274,8 @@
    "source": "World Bank",
    "direction": 0,
    "table": "social",
-   "column": "old"
+   "column": "old",
+   "name_en": "Population aged 65+"
   },
   {
    "key": "life",
@@ -269,7 +286,8 @@
    "source": "World Bank",
    "direction": 1,
    "table": "social",
-   "column": "life"
+   "column": "life",
+   "name_en": "Life expectancy"
   },
   {
    "key": "urb",
@@ -280,7 +298,8 @@
    "source": "World Bank",
    "direction": 0,
    "table": "social",
-   "column": "urban"
+   "column": "urban",
+   "name_en": "Urban population"
   },
   {
    "key": "net",
@@ -291,7 +310,8 @@
    "source": "World Bank",
    "direction": 1,
    "table": "social",
-   "column": "internet"
+   "column": "internet",
+   "name_en": "Internet users"
   },
   {
    "key": "agr",
@@ -302,7 +322,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Agriculture, forestry, and fishing (% of GDP)"
+   "column": "Agriculture, forestry, and fishing (% of GDP)",
+   "name_en": "Agriculture"
   },
   {
    "key": "ind",
@@ -313,7 +334,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Industry (% of GDP)"
+   "column": "Industry (% of GDP)",
+   "name_en": "Industry and construction"
   },
   {
    "key": "srv",
@@ -324,7 +346,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Services(% of GDP)"
+   "column": "Services(% of GDP)",
+   "name_en": "Services"
   },
   {
    "key": "man",
@@ -335,7 +358,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Manufacturing, value added (% of GDP)"
+   "column": "Manufacturing, value added (% of GDP)",
+   "name_en": "Manufacturing"
   },
   {
    "key": "mht",
@@ -346,7 +370,8 @@
    "source": "World Bank",
    "direction": 1,
    "table": "data",
-   "column": "Medium and high-tech manufacturing value added (% manufacturing value added)"
+   "column": "Medium and high-tech manufacturing value added (% manufacturing value added)",
+   "name_en": "Medium and high-tech share of manufacturing"
   },
   {
    "key": "rd",
@@ -357,7 +382,8 @@
    "source": "World Bank, UNESCO",
    "direction": 1,
    "table": "data",
-   "column": "Research and development expenditure (% of GDP)"
+   "column": "Research and development expenditure (% of GDP)",
+   "name_en": "R&D spending"
   },
   {
    "key": "tr",
@@ -368,7 +394,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Trade (% of GDP)"
+   "column": "Trade (% of GDP)",
+   "name_en": "Trade openness"
   },
   {
    "key": "ex",
@@ -379,7 +406,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Exports of goods and services (% of GDP)"
+   "column": "Exports of goods and services (% of GDP)",
+   "name_en": "Exports of goods and services"
   },
   {
    "key": "exu",
@@ -390,7 +418,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Exports of goods and services (USD)"
+   "column": "Exports of goods and services (USD)",
+   "name_en": "Exports of goods and services, value"
   },
   {
    "key": "tb",
@@ -401,7 +430,8 @@
    "source": "World Bank, LHQ",
    "direction": 0,
    "table": "data",
-   "column": "Trade balance (USD)"
+   "column": "Trade balance (USD)",
+   "name_en": "Trade balance"
   },
   {
    "key": "ht",
@@ -412,7 +442,8 @@
    "source": "World Bank",
    "direction": 1,
    "table": "data",
-   "column": "High-technology exports (% of manufactured exports)"
+   "column": "High-technology exports (% of manufactured exports)",
+   "name_en": "High-tech share of manufactured exports"
   },
   {
    "key": "ca",
@@ -423,7 +454,8 @@
    "source": "World Bank, IMF",
    "direction": 0,
    "table": "data",
-   "column": "Current account balance (% of GDP)"
+   "column": "Current account balance (% of GDP)",
+   "name_en": "Current account balance"
   },
   {
    "key": "fdi",
@@ -434,7 +466,8 @@
    "source": "World Bank",
    "direction": 0,
    "table": "data",
-   "column": "Foreign direct investment, net inflows (% of GDP)"
+   "column": "Foreign direct investment, net inflows (% of GDP)",
+   "name_en": "FDI net inflows"
   },
   {
    "key": "debt",
@@ -445,7 +478,8 @@
    "source": "IMF WEO 10/2026",
    "direction": 0,
    "table": "data",
-   "column": "Government debt/GDP (%)"
+   "column": "Government debt/GDP (%)",
+   "name_en": "Government debt"
   },
   {
    "key": "tax",
@@ -456,7 +490,8 @@
    "source": "IMF WoRLD",
    "direction": 0,
    "table": "data",
-   "column": "Tax revenue, general government (IMF, % of GDP)"
+   "column": "Tax revenue, general government (IMF, % of GDP)",
+   "name_en": "Government tax revenue"
   },
   {
    "key": "cor",
@@ -467,7 +502,8 @@
    "source": "Transparency International",
    "direction": 1,
    "table": "data",
-   "column": "Corruption Perceptions Index (CPI Score)"
+   "column": "Corruption Perceptions Index (CPI Score)",
+   "name_en": "Corruption Perceptions Index (higher is cleaner)"
   },
   {
    "key": "ge",
@@ -478,7 +514,8 @@
    "source": "World Bank WGI",
    "direction": 1,
    "table": "data",
-   "column": "Government Effectiveness (Governance estimate)"
+   "column": "Government Effectiveness (Governance estimate)",
+   "name_en": "Government effectiveness"
   },
   {
    "key": "rl",
@@ -489,7 +526,8 @@
    "source": "World Bank WGI",
    "direction": 1,
    "table": "data",
-   "column": "Rule of Law (Governance estimate)"
+   "column": "Rule of Law (Governance estimate)",
+   "name_en": "Rule of law"
   },
   {
    "key": "ps",
@@ -500,7 +538,8 @@
    "source": "World Bank WGI",
    "direction": 1,
    "table": "data",
-   "column": "Political Stability (Governance estimate)"
+   "column": "Political Stability (Governance estimate)",
+   "name_en": "Political stability"
   }
  ]
 }

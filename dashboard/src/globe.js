@@ -3,7 +3,7 @@ const rgb=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),1
 const GL=(()=>{
   const NUL={ok:false,mount(){},set(){},fly(){},area(){},to(){},out(){}};
   const G=JSON.parse($('#globe').textContent),wrap=document.createElement('div');wrap.className='gw';
-  wrap.innerHTML='<canvas data-x="1" tabindex="0" role="img"></canvas><div class="gl"></div><div class="gc"><button type="button" data-z="1" aria-label="Phóng to">+</button><button type="button" data-z="-1" aria-label="Thu nhỏ">−</button><button type="button" data-z="0" class="sp">Dừng xoay</button></div>';
+  wrap.innerHTML=TL('<canvas data-x="1" tabindex="0" role="img"></canvas><div class="gl"></div><div class="gc"><button type="button" data-z="1" aria-label="Phóng to">+</button><button type="button" data-z="-1" aria-label="Thu nhỏ">−</button><button type="button" data-z="0" class="sp">Dừng xoay</button></div>');
   const cv=$('canvas',wrap),lay=$('.gl',wrap),spb=$('.sp',wrap),gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:!!window.__shot});
   if(!gl)return NUL;
   const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
@@ -82,7 +82,7 @@ const GL=(()=>{
   const end=e=>{if(drag&&drag.m<6&&e.type==='pointerup'){const n=pick(...at(e));if(n>=0)setF(C[n].id)}drag=null;kick()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   cv.addEventListener('pointerleave',()=>{over=false;hov=-1;hideTip();kick()});
   cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(!k)return;e.preventDefault();fl=null;lon+=k[0];lat=Math.max(-70,Math.min(78,lat+k[1]));kick()});
-  const spl=()=>{spb.textContent=spin?'Dừng xoay':'Cho xoay'};spl();
+  const spl=()=>{spb.textContent=spin?TL('Dừng xoay'):TL('Cho xoay')};spl();
   wrap.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=+b.dataset.z;if(z){zoom=Math.max(.8,Math.min(4,zoom*(z>0?1.25:.8)));fl=null}else{spin=!spin;spl()}kick()});
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();api.ok=false;S.v3=false;draw()});
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){last=performance.now();kick()}}).observe(wrap);
@@ -94,7 +94,7 @@ const GL=(()=>{
     set(o){
       cfg=o;const sea=rgb(cssHex('--sea')),nd=rgb(cssHex('--land'));H1.fill(.006);for(let i=0;i<256;i++)K1.set([...nd,1],i*4);K1.set([...sea,1],1020);H1[255]=0;H1[254]=0;
       C.forEach((c,n)=>{if(o.c[n]){K1.set(o.c[n],n*4);H1[n]=.01+.075*Math.max(0,Math.min(1,o.h[n]))}else if(G.d.includes(n))H1[n]=-.04});
-      if(o.sel!==sel)ribbon(o.sel);cv.setAttribute('aria-label',o.aria||'Địa cầu');lay.textContent='';lb=o.lab.map(l=>{const e=document.createElement('div');e.className='lb'+(l.n===o.sel?' me':'');const i=document.createElement('i');i.style.background=l.c;const b=document.createElement('b');b.textContent=l.t;e.append(i,C[l.n].vi+' ',b);lay.append(e);return{n:l.n,e,d:dir(...G.c[l.n])}});
+      if(o.sel!==sel)ribbon(o.sel);cv.setAttribute('aria-label',o.aria||TL('Địa cầu'));lay.textContent='';lb=o.lab.map(l=>{const e=document.createElement('div');e.className='lb'+(l.n===o.sel?' me':'');const i=document.createElement('i');i.style.background=l.c;const b=document.createElement('b');b.textContent=l.t;e.append(i,C[l.n].vi+' ',b);lay.append(e);return{n:l.n,e,d:dir(...G.c[l.n])}});
       busy=1.2;kick()},
     to(x,y,z){let d=((x-lon+180)%360+360)%360-180;const b=Math.max(-55,Math.min(62,y)),k=z||zoom;if(still||first){lon=x;lat=b;zoom=k;fl=null}else fl={t:0,a:lon,b:lat,da:d,db:b-lat,z:zoom,dz:k-zoom};kick()},
     fly(n,z){const[x,y]=G.c[n];api.to(x,y*.8,z)},

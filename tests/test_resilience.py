@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "analysis"), str(ROOT / "sql")]
-import chay
+import run
 import resilience
 
 
@@ -24,7 +24,7 @@ def measures(sources):
 @pytest.fixture(scope="session")
 def con():
     connection = sqlite3.connect(":memory:")
-    chay.build(connection)
+    run.build(connection)
     return connection
 
 
@@ -46,13 +46,13 @@ def test_price_rise_matches_sql(measures, con):
 
 
 def test_score_matches_sql_for_every_country(measures, con):
-    query = (ROOT / "sql" / "truy_van" / "10_diem_suc_bat.sql").read_text(encoding="utf-8")
-    query = query.replace("WHERE c.is_asean = 1\n", "").replace("x.hang,", "x.iso3, x.hang, x.diem AS full_score,", 1)
+    query = (ROOT / "sql" / "queries" / "10_resilience_score.sql").read_text(encoding="utf-8")
+    query = query.replace("WHERE c.is_asean = 1\n", "").replace("x.rank,", "x.iso3, x.rank, x.score AS full_score,", 1)
     sql = pd.read_sql_query(query, con).set_index("iso3").sort_index()
     expected = measures.dropna(subset=["score"]).sort_index()
     assert list(sql.index) == list(expected.index)
     pd.testing.assert_series_equal(sql["full_score"], expected["score"], check_names=False)
-    assert (sql["hang"] == expected["rank"]).all()
+    assert (sql["rank"] == expected["rank"]).all()
 
 
 def test_hyperinflation_is_not_price_stability(measures):
@@ -60,6 +60,6 @@ def test_hyperinflation_is_not_price_stability(measures):
     assert ranked["VEN"] == 1
 
 
-@pytest.mark.parametrize("name", chay.QUESTIONS)
+@pytest.mark.parametrize("name", run.QUESTIONS)
 def test_every_query_returns_rows(name, con):
-    assert con.execute((ROOT / "sql" / "truy_van" / f"{name}.sql").read_text(encoding="utf-8")).fetchall()
+    assert con.execute((ROOT / "sql" / "queries" / f"{name}.sql").read_text(encoding="utf-8")).fetchall()

@@ -1,7 +1,7 @@
 # COVID Economic Resilience
 
 **Live dashboard: [tampth-de.github.io/covid-economic-resilience](https://tampth-de.github.io/covid-economic-resilience/)**
-(in Vietnamese; one self-contained HTML file that also works offline)
+in English and Vietnamese ([English](https://tampth-de.github.io/covid-economic-resilience/?lang=en) · [Tiếng Việt](https://tampth-de.github.io/covid-economic-resilience/?lang=vi)). One self-contained HTML file that also works offline.
 
 [![Dashboard overview](docs/img/overview.png)](https://tampth-de.github.io/covid-economic-resilience/)
 
@@ -26,7 +26,7 @@ Cross-country figures use countries with at least 1 million people.
 data/du_lieu_suc_bat.xlsx        one workbook: 190 countries, sources, notes, known gaps
         │
         ├── analysis/resilience.py     measures, score, regression (pandas, numpy)
-        │       ├── analysis/phan_tich.ipynb   the analysis, step by step
+        │       ├── analysis/analysis.ipynb    the analysis, step by step (also in Vietnamese)
         │       └── dashboard/build.py         builds index.html
         │
         └── data/*.csv  ──►  sql/   the same questions answered in SQL (SQLite)
@@ -34,9 +34,9 @@ data/du_lieu_suc_bat.xlsx        one workbook: 190 countries, sources, notes, kn
 
 | Folder | What is inside |
 |---|---|
-| [analysis/](analysis/) | [Notebook](analysis/phan_tich.ipynb) with charts and conclusions, and the module behind it |
-| [sql/](sql/) | Schema, [10 queries](sql/truy_van) and [their results](sql/ket_qua.md): recursive CTEs, window functions, medians, percentile ranks |
-| [dashboard/](dashboard/) | Vanilla JavaScript source, hand-written SVG charts and a WebGL globe. No libraries |
+| [analysis/](analysis/) | Notebook with charts and conclusions, in [English](analysis/analysis.ipynb) and [Vietnamese](analysis/phan_tich.ipynb), and the module behind it |
+| [sql/](sql/) | Schema, [10 queries](sql/queries) and their results in [English](sql/results.md) and [Vietnamese](sql/ket_qua.md): recursive CTEs, window functions, medians, percentile ranks |
+| [dashboard/](dashboard/) | Vanilla JavaScript source, hand-written SVG charts and a WebGL globe, with an English/Vietnamese switch. No libraries |
 | [tests/](tests/) | Checks that SQL and pandas give the same score for every country |
 
 ## Problems worth noting
@@ -44,7 +44,7 @@ data/du_lieu_suc_bat.xlsx        one workbook: 190 countries, sources, notes, kn
 - **A forecast gap is not a COVID effect.** IMF forecasts tend to be optimistic. Running the
   same calculation on the October 2014 forecast for 2015–2019 works as a placebo test, and
   it removes most of what first looked like a pandemic loss
-  ([query](sql/truy_van/06_doi_chung.sql)).
+  ([query](sql/queries/06_placebo.sql)).
 - **A metric that rewarded hyperinflation.** Price stability was first measured as peak
   inflation minus pre-COVID inflation. Venezuela came out on top, because its inflation had
   been even higher before. It is now the total rise in consumer prices since 2019.
@@ -67,8 +67,9 @@ parts: Vietnam ranks 26th of 172, but anywhere from 13th to 47th when one part i
 The SQL part needs only Python 3.10 or later:
 
 ```
-python sql/chay.py        all ten queries
-python sql/chay.py 6      one query
+python sql/run.py          all ten queries, written to results.md and ket_qua.md
+python sql/run.py 6        one query
+python sql/run.py 6 --vi   one query, in Vietnamese
 ```
 
 The notebook, the dashboard build and the tests need a few packages:
