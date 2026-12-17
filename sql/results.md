@@ -1,4 +1,4 @@
-# Results of the 10 SQL queries
+# Results of the 11 SQL queries
 
 ## Query 1: Is the data complete enough to analyse?
 
@@ -142,3 +142,21 @@
 | 126 | Thailand | 28 | 14 | 14 | 95 | 37.8 |
 | 143 | Cambodia | 17 | 29 | 11 | 78 | 34.0 |
 | 155 | Philippines | 8 | 29 | 10 | 57 | 26.2 |
+
+## Query 11: Which sectors drove the shortfall in ASEAN?
+
+[11_sector_shortfall.sql](queries/11_sector_shortfall.sql)
+
+| country | agriculture | industry | manufacturing | services | total |
+|---|---|---|---|---|---|
+| Singapore | 0.0 | 0.5 | −0.8 | 2.4 | 2.9 |
+| Brunei | 0.2 | −6.6 | 3.5 | 1.2 | −5.2 |
+| Indonesia | −1.3 | −2.1 | −1.2 | −4.1 | −7.4 |
+| Vietnam | 0.2 | −5.5 | −6.0 | −4.0 | −9.3 |
+| Malaysia | −0.6 | −1.8 | −1.1 | −7.5 | −9.9 |
+| Thailand | −0.8 | −2.8 | −2.5 | −9.8 | −13.5 |
+| Laos | 0.5 | −6.7 | −0.2 | −9.7 | −15.9 |
+| Philippines | −0.8 | −6.2 | −3.3 | −9.4 | −16.4 |
+| Cambodia | 0.1 | −15.1 | −3.9 | −9.6 | −24.6 |
+| Myanmar | −4.0 | −17.2 | −11.4 | −18.5 | −39.7 |
+| Timor-Leste | 1.1 | −50.1 | −2.6 | 3.2 | −45.8 |

@@ -1,4 +1,4 @@
-# Kết quả 10 truy vấn SQL
+# Kết quả 11 truy vấn SQL
 
 ## Câu 1: Dữ liệu có đủ để phân tích không?
 
@@ -142,3 +142,21 @@
 | 126 | Thái Lan | 28 | 14 | 14 | 95 | 37,8 |
 | 143 | Campuchia | 17 | 29 | 11 | 78 | 34,0 |
 | 155 | Philippines | 8 | 29 | 10 | 57 | 26,2 |
+
+## Câu 11: Ở ASEAN, ngành nào làm hụt tăng trưởng?
+
+[11_sector_shortfall.sql](queries/11_sector_shortfall.sql)
+
+| nước | nông nghiệp | công nghiệp | chế biến chế tạo | dịch vụ | tổng |
+|---|---|---|---|---|---|
+| Singapore | 0,0 | 0,5 | −0,8 | 2,4 | 2,9 |
+| Brunei | 0,2 | −6,6 | 3,5 | 1,2 | −5,2 |
+| Indonesia | −1,3 | −2,1 | −1,2 | −4,1 | −7,4 |
+| Việt Nam | 0,2 | −5,5 | −6,0 | −4,0 | −9,3 |
+| Malaysia | −0,6 | −1,8 | −1,1 | −7,5 | −9,9 |
+| Thái Lan | −0,8 | −2,8 | −2,5 | −9,8 | −13,5 |
+| Lào | 0,5 | −6,7 | −0,2 | −9,7 | −15,9 |
+| Philippines | −0,8 | −6,2 | −3,3 | −9,4 | −16,4 |
+| Campuchia | 0,1 | −15,1 | −3,9 | −9,6 | −24,6 |
+| Myanmar | −4,0 | −17,2 | −11,4 | −18,5 | −39,7 |
+| Timor-Leste | 1,1 | −50,1 | −2,6 | 3,2 | −45,8 |

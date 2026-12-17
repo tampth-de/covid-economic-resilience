@@ -83,6 +83,9 @@ def dashboard_data():
 
     values = {k: [short(v, 4) for v in m[c].reindex(codes)] for k, c in MEASURES.items()}
     values |= {k: [short(v, 4) for v in d["covid"][c].reindex(codes)] for k, c in FACTORS.items()}
+    gaps = resilience.sector_gaps(d)
+    values |= {f"sg_{k}": [short(v, 4) for v in gaps[k].reindex(codes)] for k in [*resilience.SECTORS, "total"]}
+    growth = resilience.sector_growth(d)
     outlook = d["outlook"].reindex(codes)
     return {
         "Y": list(YEARS),
@@ -96,6 +99,7 @@ def dashboard_data():
             "old": [short(v) for v in old_forecast.to_numpy().ravel()],
         },
         "R": regressions,
+        "SG": {k: [short(v, 4) for v in growth[k].unstack().reindex(index=codes, columns=YEARS).to_numpy().ravel()] for k in resilience.SECTORS},
         "geo": json.loads(read("assets/map.json")),
         "fl": {c: encode(f"assets/flags/{c}.png") for c in codes},
     }

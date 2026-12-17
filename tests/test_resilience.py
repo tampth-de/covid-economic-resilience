@@ -63,3 +63,13 @@ def test_hyperinflation_is_not_price_stability(measures):
 @pytest.mark.parametrize("name", run.QUESTIONS)
 def test_every_query_returns_rows(name, con):
     assert con.execute((ROOT / "sql" / "queries" / f"{name}.sql").read_text(encoding="utf-8")).fetchall()
+
+
+def test_sector_shortfall_matches_sql(sources, con):
+    query = (ROOT / "sql" / "queries" / "11_sector_shortfall.sql").read_text(encoding="utf-8")
+    query = query.replace("WHERE c.is_asean = 1\n", "").replace("ROUND(", "(").replace(", 1)", ")").replace("c.name_en  ", "c.iso3, c.name_en  ", 1)
+    sql = pd.read_sql_query(query, con).set_index("iso3").sort_index()
+    expected = resilience.sector_gaps(sources).sort_index()
+    assert list(sql.index) == list(expected.index)
+    for column in ["agriculture", "industry", "manufacturing", "services", "total"]:
+        pd.testing.assert_series_equal(sql[column], expected[column], check_names=False, rtol=1e-9)

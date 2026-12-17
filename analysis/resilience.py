@@ -10,15 +10,18 @@ GROWTH = "GDP growth (%)"
 CPI = "CPI Inflation (%)"
 PARTS = ["score_shock", "score_recovery", "score_forecast", "score_prices"]
 T_95 = 1.98
+SECTORS = ["agriculture", "industry", "manufacturing", "services"]
 FACTORS = ["tourism", "stringency", "old", "log_income", "debt", "effectiveness", "trade", "resource_led"]
 
 
 def load():
-    sheets = pd.read_excel(WORKBOOK, sheet_name=["Data", "DuBaoIMF", "YeuToCOVID", "ChiSoBoSung", "DuBao_2026_IMF"])
+    sheets = pd.read_excel(WORKBOOK, sheet_name=["Data", "DuBaoIMF", "YeuToCOVID", "ChiSoBoSung", "NganhKinhTe", "DuBao_2026_IMF"])
     imf = sheets["DuBaoIMF"].set_axis(["iso3", "country", "year", "forecast_2014", "forecast_2019", "actual"], axis=1)
     covid = sheets["YeuToCOVID"].set_axis(["iso3", "country", "tourism", "stringency", "deaths", "vaccinated"], axis=1)
     social = sheets["ChiSoBoSung"].set_axis(["iso3", "country", "year", "old", "internet", "urban", "life"], axis=1)
+    sector = sheets["NganhKinhTe"].set_axis(["iso3", "country", "year", *SECTORS], axis=1)
     return {
+        "sector": sector,
         "data": sheets["Data"].rename(columns={"ISO3": "iso3", "Years": "year"}),
         "imf": imf,
         "covid": covid.set_index("iso3"),
@@ -124,3 +127,25 @@ def regress(m, f, outcome):
     error = np.sqrt(np.diag(inverse @ (x.T * weight) @ x @ inverse))
     result = pd.DataFrame({"coef": coef, "low": coef - T_95 * error, "high": coef + T_95 * error}, index=["const", *FACTORS])
     return result.loc[FACTORS], 1 - residual @ residual / (y @ y), len(z)
+
+
+def sector_growth(d):
+    value = d["sector"].set_index(["iso3", "year"])[SECTORS]
+    return (value / value.groupby(level=0).shift() - 1) * 100
+
+
+def sector_gaps(d):
+    value = d["sector"].pivot(index="iso3", columns="year", values=SECTORS)
+    rows = {}
+    for iso3, row in value.iterrows():
+        level = row.unstack(0)
+        main = level[["agriculture", "industry", "services"]]
+        if main.loc[[2016, 2019, 2024]].isna().any().any():
+            continue
+        pace = (level.loc[2019] / level.loc[2016]) ** (1 / 3)
+        trend = level.loc[2019] * pace ** 5
+        base = trend[["agriculture", "industry", "services"]].sum()
+        rows[iso3] = (level.loc[2024] - trend) / base * 100
+    gaps = pd.DataFrame(rows).T[SECTORS]
+    gaps["total"] = gaps[["agriculture", "industry", "services"]].sum(axis=1)
+    return gaps

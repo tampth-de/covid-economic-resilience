@@ -2,6 +2,7 @@ PRAGMA foreign_keys = ON;
 
 DROP VIEW  IF EXISTS gdp_index;
 DROP VIEW  IF EXISTS price_index;
+DROP TABLE IF EXISTS sector_value_added;
 DROP TABLE IF EXISTS covid_factor;
 DROP TABLE IF EXISTS imf_growth;
 DROP TABLE IF EXISTS indicator;
@@ -47,6 +48,14 @@ CREATE TABLE covid_factor (
     stringency_2020     REAL,  -- độ chặt giãn cách bình quân 2020, 0–100
     deaths_per_million  REAL,  -- đến hết 2021, số báo cáo cho WHO
     fully_vaccinated    REAL   -- % dân số, đến hết 2021
+);
+
+CREATE TABLE sector_value_added (
+    iso3            TEXT    NOT NULL REFERENCES country (iso3),
+    year            INTEGER NOT NULL,
+    sector          TEXT    NOT NULL CHECK (sector IN ('agriculture', 'industry', 'manufacturing', 'services')),
+    value_usd_2015  REAL    NOT NULL,  -- giá trị gia tăng, USD giá cố định 2015
+    PRIMARY KEY (iso3, year, sector)
 );
 
 CREATE INDEX idx_indicator_year ON indicator (year);

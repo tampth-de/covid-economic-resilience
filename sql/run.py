@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 DB = HERE / "suc_bat.db"
-TABLES = ["country", "indicator", "imf_growth", "covid_factor"]
+TABLES = ["country", "indicator", "imf_growth", "covid_factor", "sector"]
 QUESTIONS = {
     "01_completeness": ("Is the data complete enough to analyse?", "Dữ liệu có đủ để phân tích không?"),
     "02_shock_2020": ("Who was hit hardest in 2020?", "Ai ngã đau nhất năm 2020?"),
@@ -18,6 +18,7 @@ QUESTIONS = {
     "08_prices": ("Which income group saw the largest price rises?", "Nhóm thu nhập nào chịu giá tăng mạnh nhất?"),
     "09_tourism": ("Did tourism-dependent countries fall harder?", "Nước sống nhờ du lịch có ngã đau hơn không?"),
     "10_resilience_score": ("What is each country's resilience score?", "Điểm sức bật của từng nước là bao nhiêu?"),
+    "11_sector_shortfall": ("Which sectors drove the shortfall in ASEAN?", "Ở ASEAN, ngành nào làm hụt tăng trưởng?"),
 }
 VIETNAMESE = {
     "year": "năm", "countries": "số nước", "missing_growth": "thiếu tăng trưởng", "missing_inflation": "thiếu lạm phát",
@@ -29,7 +30,7 @@ VIETNAMESE = {
     "income_group_name": "nhóm thu nhập", "median_price_rise_pct": "giá tăng trung vị %", "countries_prices_doubled": "số nước giá gấp đôi",
     "country_group": "nhóm nước", "tourism_pct_gdp": "du lịch, % GDP", "median_shock": "cú sốc trung vị",
     "shock_resistance": "chống sốc", "recovery": "hồi phục", "forecast_catch_up": "bắt kịp dự báo", "price_stability": "giữ giá",
-    "resilience_score": "điểm sức bật",
+    "resilience_score": "điểm sức bật", "agriculture": "nông nghiệp", "industry": "công nghiệp", "manufacturing": "chế biến chế tạo", "services": "dịch vụ", "total": "tổng",
     "No fall in 2020": "Không giảm năm 2020", "Not back to 2019 yet": "Chưa về lại mức 2019", "Back in": "Năm",
     "2015–2019, no pandemic": "2015–2019, không có đại dịch", "2020–2024, with COVID": "2020–2024, có COVID",
     "Low tourism dependence": "Ít phụ thuộc du lịch", "Medium": "Vừa", "High dependence": "Phụ thuộc nhiều",
@@ -45,7 +46,8 @@ def build(con):
             header = next(reader)
             rows = [[None if v == "" else v for v in row] for row in reader]
         marks = ", ".join("?" * len(header))
-        con.executemany(f"INSERT INTO {table} ({', '.join(header)}) VALUES ({marks})", rows)
+        target = "sector_value_added" if table == "sector" else table
+        con.executemany(f"INSERT INTO {target} ({', '.join(header)}) VALUES ({marks})", rows)
     con.commit()
 
 
@@ -54,6 +56,7 @@ def show(value, words):
         return "–"
     if isinstance(value, float):
         text = f"{value:.1f}"
+        text = "0.0" if text == "-0.0" else text
         return (text.replace(".", ",") if words else text).replace("-", "−")
     if isinstance(value, int):
         return str(value).replace("-", "−")
@@ -75,7 +78,7 @@ def report(con, vietnamese, only=None):
     if vietnamese:
         words = dict(VIETNAMESE)
         words |= dict(con.execute("SELECT name_en, name_vi FROM country").fetchall())
-    title = "Kết quả 10 truy vấn SQL" if vietnamese else "Results of the 10 SQL queries"
+    title = f"Kết quả {len(QUESTIONS)} truy vấn SQL" if vietnamese else f"Results of the {len(QUESTIONS)} SQL queries"
     out = [f"# {title}", ""]
     for number, (name, (english, viet)) in enumerate(QUESTIONS.items(), 1):
         if only and number != only:
